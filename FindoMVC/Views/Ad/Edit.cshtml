@@ -1,0 +1,164 @@
+﻿@model Entities.DataTransferObjects.Ad.AdUpdateDTO
+
+<section class="dashboard section">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="card shadow-sm border-0 rounded">
+                    <div class="card-header bg-white border-bottom">
+                        <h4 class="mb-0">
+                            <i class="fa fa-edit text-warning mr-2"></i> Elanı redaktə et
+                        </h4>
+                        <small class="text-muted">
+                            Elan məlumatlarını yeniləyə bilərsiniz
+                        </small>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form asp-action="Edit"
+                              method="post"
+                              enctype="multipart/form-data">
+
+                            <input type="hidden" asp-for="Id" />
+
+                            <!-- BASIC INFO -->
+                            <div class="mb-4">
+                                <h6 class="mb-3 font-weight-bold text-primary">
+                                    Əsas məlumatlar
+                                </h6>
+
+                                <div class="form-group mb-3">
+                                    <label class="font-weight-semibold">Elan başlığı</label>
+                                    <input asp-for="Title" class="form-control" />
+                                    <span asp-validation-for="Title" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="font-weight-semibold">Təsvir</label>
+                                    <textarea asp-for="Description"
+                                              rows="4"
+                                              class="form-control"></textarea>
+                                    <span asp-validation-for="Description" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- PRICE -->
+                            <div class="mb-4">
+                                <h6 class="mb-3 font-weight-bold text-primary">
+                                    Qiymət
+                                </h6>
+
+                                <div class="form-group mb-3">
+                                    <label class="font-weight-semibold">Qiymət</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            @* <span class="input-group-text">₼</span> *@
+                                        </div>
+                                        <input asp-for="Price" class="form-control" />
+                                    </div>
+                                    <span asp-validation-for="Price" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- CATEGORY & CITY -->
+                            <div class="mb-4">
+                                <h6 class="mb-3 font-weight-bold text-primary">
+                                    Kateqoriya & Şəhər
+                                </h6>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-semibold">Kateqoriya</label>
+                                        <select asp-for="CategoryId"
+                                                asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name"))"
+                                                class="form-control">
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-semibold">Şəhər</label>
+                                        <select asp-for="CityId"
+                                                asp-items="@(new SelectList(ViewBag.Cities, "Id", "Name"))"
+                                                class="form-control">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CURRENT IMAGES -->
+                            <div class="mb-4">
+                                <h6 class="mb-3 font-weight-bold text-primary">
+                                    Mövcud şəkillər
+                                </h6>
+
+                                @if (ViewBag.Images != null)
+                                {
+                                    <div class="row">
+                                        @foreach (var img in ViewBag.Images)
+                                        {
+                                            <div class="col-6 col-md-4 col-lg-3 mb-3">
+                                                <img src="@img"
+                                                     class="img-fluid rounded shadow-sm"
+                                                     style="height:120px;object-fit:cover;" />
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p class="text-muted small">
+                                        Bu elan üçün şəkil yoxdur
+                                    </p>
+                                }
+                            </div>
+
+                            <!-- CHANGE IMAGES -->
+                            <div class="mb-4">
+                                <h6 class="mb-3 font-weight-bold text-primary">
+                                    Şəkilləri dəyiş
+                                </h6>
+
+                                <div class="form-group">
+                                    <input type="file"
+                                           name="images"
+                                           multiple
+                                           class="form-control" />
+                                    <small class="text-muted">
+                                        Birdən çox şəkil seçə bilərsiniz
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- ACTIONS -->
+                            <div class="d-flex justify-content-end gap-2">
+                                <a asp-action="MyAds"
+                                   asp-controller="Profile"
+                                   class="btn btn-outline-secondary mr-2">
+                                    Ləğv et
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4">
+                                    <i class="fa fa-save mr-1"></i> Yadda saxla
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .font-weight-semibold {
+        font-weight: 500;
+    }
+</style>

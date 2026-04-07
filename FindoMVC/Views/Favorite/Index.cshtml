@@ -1,0 +1,92 @@
+﻿@model List<Entities.TableModels.Favorite>
+
+<div class="container my-5" style="max-width:1000px;">
+
+    <!-- HEADER -->
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Seçilmiş elanlar</h3>
+        <p class="text-muted mb-0">
+            Saxladığınız elanlara buradan baxa bilərsiniz
+        </p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <!-- EMPTY STATE -->
+        <div class="alert alert-light border text-center py-5">
+            <i class="fa fa-heart-broken fa-2x text-muted mb-3"></i>
+            <p class="text-muted mb-0">
+                Hələ seçilmiş elan yoxdur
+            </p>
+        </div>
+    }
+    else
+    {
+        foreach (var fav in Model)
+        {
+            var ad = fav.Ad;
+
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+
+                    <div class="row align-items-center">
+
+                        <!-- IMAGE -->
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <img src="@(ad.AdImages.Any()
+                                                                 ? "/uploads/ads/" + ad.AdImages.First().ImageUrl
+                                                                 : "/uploads/no-image.png")"
+                                 class="img-fluid rounded"
+                                 style="height:120px; object-fit:cover;" />
+                        </div>
+
+                        <!-- INFO -->
+                        <div class="col-md-6">
+                            <h6 class="fw-semibold mb-1">
+                                @ad.Title
+                            </h6>
+                            <span class="text-success fw-bold">
+                                @ad.Price AZN
+                            </span>
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div class="col-md-3 text-md-end mt-3 mt-md-0">
+
+                            <a asp-controller="Ad"
+                               asp-action="Detail"
+                               asp-route-id="@ad.Id"
+                               class="btn btn-outline-secondary btn-sm me-2"
+                               title="Elana bax">
+                                <i class="fa fa-eye"></i>
+                            </a>
+
+                            <form asp-controller="Favorite"
+                                  asp-action="Remove"
+                                  method="post"
+                                  class="d-inline">
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm"
+                                        title="Seçilmişlərdən sil">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@fav.Id" />
+
+                                @* <button type="submit"
+                                        class="btn btn-outline-danger btn-sm"
+                                        title="Seçilmişlərdən sil">
+                                    <i class="fa fa-heart-broken"></i>
+                                </button> *@
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

@@ -1,0 +1,126 @@
+﻿<form asp-action="Add"
+      method="post"
+      enctype="multipart/form-data"
+      class="container my-5"
+      style="max-width:1100px;">
+
+    <!-- HEADER -->
+    <div class="mb-5 text-center">
+        <h2 class="fw-bold mb-2">Elan yerləşdir</h2>
+        <p class="text-muted mb-0">
+            Elanı düzgün doldurun, daha tez təsdiqlənsin
+        </p>
+    </div>
+
+    <div class="row">
+
+        <!-- ================= LEFT SIDE ================= -->
+        <div class="col-lg-8">
+
+            <!-- BASIC INFO -->
+            <div class="mb-5">
+                <h5 class="fw-semibold mb-3 border-bottom pb-2">
+                    Əsas məlumatlar
+                </h5>
+
+                <div class="mb-4">
+                    <label class="form-label">Elanın başlığı</label>
+                    <input name="Title"
+                           class="form-control form-control-lg"
+                           placeholder="Məs: Samsung Galaxy S22, 128GB" />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">Kateqoriya</label>
+                        <select name="CategoryId" class="form-select form-select-lg">
+                            @foreach (var c in ViewBag.Categories)
+                            {
+                                <option value="@c.Id">@c.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">Şəhər</label>
+                        <select name="CityId" class="form-select form-select-lg">
+                            @foreach (var c in ViewBag.Cities)
+                            {
+                                <option value="@c.Id">@c.Name</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRICE -->
+            <div class="mb-5">
+                <h5 class="fw-semibold mb-3 border-bottom pb-2">
+                    Qiymət
+                </h5>
+
+                <div class="input-group input-group-lg" style="max-width:320px;">
+                    
+                    <input name="Price"
+                           class="form-control"
+                           placeholder="0" />
+                    @* <span class="input-group-text fw-bold">₼</span> *@
+                </div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="mb-5">
+                <h5 class="fw-semibold mb-3 border-bottom pb-2">
+                    Ətraflı məlumat
+                </h5>
+
+                <textarea name="Description"
+                          rows="6"
+                          class="form-control"
+                          placeholder="Məhsulun vəziyyəti, istifadə müddəti və s."></textarea>
+            </div>
+
+        </div>
+
+        <!-- ================= RIGHT SIDE ================= -->
+        <div class="col-lg-4">
+
+            <!-- IMAGE UPLOAD CARD -->
+            <div class="sticky-top" style="top:90px;">
+
+                <div class="p-4 rounded-4 border mb-4"
+                     style="background:#fafafa; border-style:dashed;">
+
+                    <h6 class="fw-semibold mb-2">Şəkillər</h6>
+                    <p class="text-muted small mb-3">
+                        Şəkilli elanlar daha çox baxış alır
+                    </p>
+
+                    <input type="file"
+                           name="images"
+                           multiple
+                           class="form-control mb-2" />
+
+                    <small class="text-muted">
+                        Bir neçə şəkil əlavə edə bilərsiniz
+                    </small>
+                </div>
+
+                <!-- SUBMIT CARD -->
+                <div class="p-4 rounded-4 shadow-sm bg-white">
+                    <p class="text-muted small mb-3">
+                        Elanı yerləşdirməklə qaydalarla razılaşırsınız
+                    </p>
+
+                    <button class="btn btn-main btn-lg w-100">
+                        Elanı yerləşdir
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

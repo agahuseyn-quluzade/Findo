@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/00.Core/">
+    <Project Path="00.Core/Core/Core.csproj" />
+  </Folder>
+  <Folder Name="/01.Entities/">
+    <Project Path="01.Entities/Entities/Entities.csproj" Id="500b8403-d9e6-4a7d-aff2-4807bc262060" />
+  </Folder>
+  <Folder Name="/02.DAL/">
+    <Project Path="02.DAL/DAL/DAL.csproj" Id="251686cf-44d3-4799-b3de-6f5fdd8cea5d" />
+  </Folder>
+  <Folder Name="/03.BLL/">
+    <Project Path="03.BLL/BLL/BLL.csproj" Id="0f7bd129-b3d2-46db-9e7f-8d804fcb6cae" />
+  </Folder>
+  <Project Path="FindoMVC/FindoMVC.csproj" Id="c6dfd5fe-a91d-4cb5-aedd-199ec0a3cebd" />
+  <Project Path="WebApplication1/FindoAPI.csproj" Id="678574ea-c779-4fec-a8cf-7d6329db0fb7" />
+</Solution>

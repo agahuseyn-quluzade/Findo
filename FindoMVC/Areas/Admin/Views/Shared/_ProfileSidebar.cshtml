@@ -1,0 +1,64 @@
+﻿
+<link href="~/User/plugins/jquery-ui/jquery-ui.min.css" rel="stylesheet">
+<!-- Bootstrap -->
+<link href="~/User/plugins/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="col-md-10 offset-md-1 col-lg-4 offset-lg-0">
+    <div class="sidebar">
+        <!-- User Widget -->
+        <div class="widget user-dashboard-profile">
+            <!-- User Image -->
+            <div class="profile-thumb">
+                <img src="~/User/images/user/user-thumb.jpg" alt="" class="rounded-circle">
+            </div>
+            <!-- User Name -->
+            <h5 class="text-center">Samanta Doe</h5>
+            <p>Joined February 06, 2017</p>
+            @* <a href="user-profile.html" class="btn btn-main-sm">Edit Profile</a> *@
+            @* <li>
+                <a asp-controller="Profile" asp-action="EditProfile">
+                    <class ="btn btn-main-sm">EditProfile</class>
+                    
+                </a>
+            </li> *@
+            <a asp-controller="Profile"
+               asp-action="EditProfile"
+               class="btn btn-main-sm">
+                Edit Profile
+            </a>
+
+        </div>
+        <!-- Dashboard Links -->
+        <div class="widget user-dashboard-menu">
+            <ul>
+                <li>
+                    <a asp-controller="Profile" asp-action="MyAds">
+                         My Ads
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Profile" asp-action="FavoriteAds">
+                        Favorite Ads
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Profile" asp-action="ArchivedAds">
+                        Archived Ads
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Profile" asp-action="PendingAds">
+                        Pending Approval
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Auth" asp-action="Logout">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+</div>
+

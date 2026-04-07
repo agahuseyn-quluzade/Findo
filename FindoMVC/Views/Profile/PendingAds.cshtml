@@ -1,0 +1,36 @@
+﻿@model List<Entities.DataTransferObjects.Ad.AdListDTO>
+
+<section class="dashboard section">
+    <div class="container">
+        <div class="row">
+
+            @await Html.PartialAsync(
+            "_ProfileSidebar",
+                        (Entities.TableModels.Membership.AppUser)ViewBag.ProfileUser
+                        )
+
+            <div class="col-lg-8">
+                <h3>Pending Ads</h3>
+
+                @if (!Model.Any())
+                {
+                    <p>Gözləyən elan yoxdur</p>
+                }
+                else
+                {
+                    foreach (var ad in Model)
+                    {
+                        <div class="card mb-3">
+                            <img src="@ad.ImageUrl" class="card-img-top" />
+                            <div class="card-body">
+                                <h5>@ad.Title</h5>
+                                <span class="badge bg-warning">Pending</span>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+        </div>
+    </div>
+</section>

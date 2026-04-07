@@ -1,0 +1,27 @@
+﻿@using Entities.TableModels.Membership
+@model List<AppUser>
+
+<h2>İstifadəçilər</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+              
+                <td>
+                    @(user.EmailConfirmed ? "Aktiv" : "Passiv")
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

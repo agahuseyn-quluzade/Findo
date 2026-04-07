@@ -1,0 +1,19 @@
+﻿@model List<Entities.DataTransferObjects.Category.CategoryListDTO>
+
+
+<div class="container">
+    <h3>Categories</h3>
+
+    <ul class="list-group">
+        @foreach (var item in Model)
+        {
+            <li class="list-group-item">
+                <a asp-controller="Ad"
+                   asp-action="Index"
+                   asp-route-categoryId="@item.Id">
+                    @item.Name
+                </a>
+            </li>
+        }
+    </ul>
+</div>

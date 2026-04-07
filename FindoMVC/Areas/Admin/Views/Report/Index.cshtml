@@ -1,0 +1,44 @@
+﻿@model List<Entities.TableModels.Report>
+
+<div class="container-fluid">
+    <h4>Reports</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Ad</th>
+                <th>User</th>
+                <th>Reason</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>
+                        <a asp-controller="Ad"
+                           asp-action="Detail"
+                           asp-route-id="@item.AdId"
+                           target="_blank">
+                            @item.Ad.Title
+                        </a>
+                    </td>
+                    <td>@item.User.UserName</td>
+                    <td>@item.Reason</td>
+                    <td>
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete report?')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

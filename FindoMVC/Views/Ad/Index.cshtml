@@ -1,0 +1,166 @@
+﻿@model List<Entities.DataTransferObjects.Ad.AdListDTO>
+
+<h2 style="text-align: center; margin: 20px 0; color: #2c3e50;">Elanlar</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div style="background-color: #ffe6e6; border: 1px solid #ff9999; color: #cc0000; padding: 12px; border-radius: 6px; margin: 15px auto; max-width: 800px;">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div style="text-align: center; padding: 60px 20px;">
+        <div style="font-size: 72px; color: #bdc3c7;">📭</div>
+        <p style="font-size: 18px; color: #7f8c8d; margin-top: 20px;">Hal-hazırda aktiv elan yoxdur</p>
+    </div>
+}
+else
+{
+    <!-- Aktiv elanların sayını göstərən başlıq -->
+    <div style="text-align: center; margin-bottom: 30px; color: #2c3e50;">
+        <h3 style="margin: 0; display: inline-flex; align-items: center; gap: 10px;">
+            <span style="background: #3498db; color: white; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px;">
+                @Model.Count
+            </span>
+            Aktiv elan
+        </h3>
+    </div>
+
+    <div style="max-width: 1000px; margin: 0 auto; padding: 0 15px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            @foreach (var ad in Model)
+            {
+                <div style="
+                            background: white;
+                            border-radius: 12px;
+                            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+                            padding: 20px;
+                            transition: all 0.3s ease;
+                            border-left: 4px solid #3498db;
+                            display: flex;
+                            flex-direction: column;
+                            height: 100%;
+                        ">
+                    <div style="flex-grow: 1;">
+                        <h4 style="
+                                    margin: 0 0 12px 0;
+                                    color: #2c3e50;
+                                    font-size: 18px;
+                                    line-height: 1.4;
+                                    min-height: 50px;
+                                ">
+                            @ad.Title
+                        </h4>
+
+                        <form asp-controller="Favorite"
+                              asp-action="Add"
+                              method="post"
+                              style="display:inline">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="adId" value="@ad.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm"
+                                    title="Add to favorites">
+                                <i class="fa fa-heart"></i>
+                            </button>
+                        </form>
+
+                        <div style="margin: 15px 0;">
+                            <span style="
+                                        font-size: 22px;
+                                        font-weight: bold;
+                                        color: #e74c3c;
+                                        background: #fff5f5;
+                                        padding: 6px 12px;
+                                        border-radius: 6px;
+                                        display: inline-block;
+                                    ">
+                                @ad.Price ₼
+                            </span>
+                        </div>
+
+                        <div style="display: flex; align-items: center; margin: 15px 0; color: #7f8c8d;">
+                            <span style="margin-right: 8px;">📍</span>
+                            <span>@ad.CityName</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                        <a asp-controller="Ad"
+                           asp-action="Detail"
+                           asp-route-id="@ad.Id"
+                           style="
+                                       display: inline-block;
+                                       background: linear-gradient(to right, #3498db, #2980b9);
+                                       color: white;
+                                       text-decoration: none;
+                                       padding: 10px 24px;
+                                       border-radius: 6px;
+                                       text-align: center;
+                                       font-weight: 500;
+                                       transition: all 0.3s ease;
+                                       width: 100%;
+                                       box-sizing: border-box;
+                                   ">
+                            Elana bax
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Ümumi elan sayı aşağıda da -->
+        <div style="margin-top: 40px; text-align: center; color: #95a5a6; font-size: 14px;">
+            <div style="display: inline-flex; align-items: center; gap: 8px; background: #f8f9fa; padding: 8px 16px; border-radius: 20px;">
+                <span>📋</span>
+                <span>Ümumi <strong>@Model.Count</strong> aktiv elan</span>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    /* Hover effektləri */
+    div[style*="box-shadow: 0 3px 10px rgba(0,0,0,0.08)"]:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12) !important;
+    }
+
+    a[style*="background: linear-gradient"]:hover {
+        background: linear-gradient(to right, #2980b9, #1c5a7d) !important;
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    }
+
+    /* Mobil uyğunluq */
+    @@media (max-width: 768px) {
+        div[style*="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))"] {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        h2[style*="text-align: center"] {
+            font-size: 24px;
+        }
+
+        h4[style*="font-size: 18px"] {
+            font-size: 16px;
+            min-height: 40px;
+        }
+
+        h3[style*="display: inline-flex"] {
+            font-size: 18px;
+        }
+    }
+
+    /* Tablet uyğunluq */
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        div[style*="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))"] {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>

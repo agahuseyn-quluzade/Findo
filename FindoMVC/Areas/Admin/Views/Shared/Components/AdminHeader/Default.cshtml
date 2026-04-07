@@ -1,0 +1,40 @@
+﻿@using FindoMVC.Areas.Admin.Models
+@model AdminHeaderVM
+
+<nav class="navbar navbar-expand navbar-light bg-white topbar shadow">
+    <ul class="navbar-nav ml-auto">
+
+        <!-- Pending ads -->
+        <li class="nav-item">
+            <a asp-area="Admin" asp-controller="Ad" asp-action="Pending">
+                <i class="fas fa-bell"></i>
+                @if (Model.PendingAdsCount > 0)
+                {
+                    <span class="badge badge-danger">
+                        @Model.PendingAdsCount
+                    </span>
+                }
+            </a>
+        </li>
+
+        <!-- Admin info -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-toggle="dropdown">
+                @Model.FullName
+                <img src="@Model.ProfileImage"
+                     class="rounded-circle"
+                     width="32" />
+            </a>
+
+            <div class="dropdown-menu dropdown-menu-right">
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+                    @Html.AntiForgeryToken()
+                    <button class="dropdown-item">Logout</button>
+                </form>
+            </div>
+        </li>
+
+    </ul>
+</nav>

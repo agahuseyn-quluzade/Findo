@@ -1,0 +1,146 @@
+﻿@* @{
+    Layout = "_AdminLayout";
+}
+
+<h1 class="h3 mb-4 text-gray-800">Dashboard</h1>
+<p>Admin panel işləyir ✅</p>
+
+
+@{
+    Layout = "_AdminLayout";
+}
+<h1>Admin Dashboard</h1> *@
+@model FindoMVC.Areas.Admin.ViewModels.DashboardVM
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- Total Ads -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                        Total Ads
+                    </div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        @Model.TotalAds
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                        Users
+                    </div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        @Model.TotalUsers
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Favorites -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                        Favorites
+                    </div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        @Model.TotalFavorites
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                        Reports
+                    </div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">
+                        @Model.TotalReports
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card shadow mb-4">
+                <div class="card-header">Ads per Category</div>
+                <div class="card-body">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6">
+            <div class="card shadow mb-4">
+                <div class="card-header">Top Favorited Ads</div>
+                <div class="card-body">
+                    <canvas id="favoriteChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Ads -->
+    <div class="card shadow mb-4">
+        <div class="card-header">Latest Ads</div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ad in Model.LatestAds)
+                    {
+                        <tr>
+                            <td>@ad.Title</td>
+                            <td>@ad.Category?.Name</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/admin/vendor/chart.js/Chart.min.js"></script>
+
+    <script>
+        new Chart(document.getElementById("categoryChart"), {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.CategoryNames)),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(Model.AdsPerCategory))
+                }]
+            }
+        });
+
+        new Chart(document.getElementById("favoriteChart"), {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(Model.FavoriteAdTitles)),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(Model.FavoriteCounts))
+                }]
+            }
+        });
+    </script>
+}

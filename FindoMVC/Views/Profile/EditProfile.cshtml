@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Entities.TableModels.Membership.AppUser
+
+<section class="dashboard section">
+    <div class="container">
+        <div class="row">
+
+            @await Html.PartialAsync("_ProfileSidebar")
+
+            <div class="col-md-8">
+                <h3 class="mb-4">Profil Redaktəsi</h3>
+
+                <form asp-action="EditProfile" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img src="@(string.IsNullOrEmpty(Model.ProfileImage)
+                                                 ? "/User/images/user/user-thumb.jpg"
+                                                 : "/uploads/profile/" + Model.ProfileImage)"
+                                 class="rounded-circle mb-3"
+                                 width="150" height="150" />
+
+                            <input type="file"
+                                   name="profileImage"
+                                   class="form-control mt-2" />
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label>Tam Ad</label>
+                                <input asp-for="FullName" class="form-control" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Email</label>
+                                <input asp-for="Email" class="form-control" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Telefon</label>
+                                <input asp-for="PhoneNumber" class="form-control" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Şəhər</label>
+                                <input asp-for="City" class="form-control" />
+                            </div>
+
+                            <button class="btn btn-main-sm">Yadda Saxla</button>
+                            <a asp-action="Index" class="btn btn-light">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</section>

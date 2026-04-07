@@ -1,0 +1,47 @@
+﻿@model List<Entities.DataTransferObjects.Ad.AdListDTO>
+
+<section class="dashboard section">
+    <div class="container">
+        <div class="row">
+
+            @await Html.PartialAsync(
+            "_ProfileSidebar",
+                        (Entities.TableModels.Membership.AppUser)ViewBag.ProfileUser
+                        )
+
+            <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-0">
+                <div class="widget dashboard-container my-adslist">
+                    <h3 class="widget-header">Arxiv</h3>
+
+                    @foreach (var ad in Model)
+                    {
+                        <div class="ad-listing-list mt-20">
+                            <div class="row">
+
+                                <div class="col-lg-3">
+                                    <img src="@ad.ImageUrl" class="img-fluid" />
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <h5>@ad.Title</h5>
+                                    <p>@ad.Price AZN</p>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <a asp-controller="Ad"
+                                       asp-action="Edit"
+                                       asp-route-id="@ad.Id"
+                                       class="btn btn-warning btn-sm">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

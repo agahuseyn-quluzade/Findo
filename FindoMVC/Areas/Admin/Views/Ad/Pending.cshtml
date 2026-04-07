@@ -1,0 +1,51 @@
+﻿@model List<Entities.TableModels.Ad>
+
+<h2>Pending Ads</h2>
+
+@if (!Model.Any())
+{
+    <p>Gözləyən elan yoxdur</p>
+}
+else
+{
+    foreach (var ad in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>@ad.Title</h5>
+
+                <!-- APPROVE -->
+                <form asp-area="Admin"
+                      asp-controller="Ad"
+                      asp-action="Approve"
+                      method="post"
+                      style="display:inline">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="id" value="@ad.Id" />
+
+                    <button type="submit" class="btn btn-success btn-sm">
+                        Approve
+                    </button>
+                </form>
+
+                <!-- REJECT -->
+                <form asp-area="Admin"
+                      asp-controller="Ad"
+                      asp-action="Reject"
+                      method="post"
+                      style="display:inline">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="id" value="@ad.Id" />
+
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Reject
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+}

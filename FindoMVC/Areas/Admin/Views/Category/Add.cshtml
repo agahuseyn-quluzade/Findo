@@ -1,0 +1,16 @@
+﻿@model Entities.DataTransferObjects.Category.CategoryAddDTO
+
+<div class="container">
+    <h4>Add Category</h4>
+
+    <form asp-action="Add" method="post">
+        <div class="form-group">
+            <label>Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <button class="btn btn-success mt-3">Save</button>
+        <a asp-action="Index" class="btn btn-secondary mt-3">Back</a>
+    </form>
+</div>

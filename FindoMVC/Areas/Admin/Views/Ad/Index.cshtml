@@ -1,0 +1,49 @@
+﻿@using Entities.DataTransferObjects.Ad
+@model List<AdListDTO>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>City</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ad in Model)
+        {
+            <tr>
+                <td>@ad.ProfileImage</td>
+                <td>@ad.FullName</td>
+                <td>@ad.Title</td>
+                
+                
+                <td>@ad.CityName</td>
+                <td>@ad.CategoryName</td>
+                <td>@ad.Price.ToString("C")</td>
+                <td>
+
+                    <form asp-action="Approve" asp-route-id="@ad.Id" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success">
+                            Approve
+                        </button>
+                    </form>
+
+
+                    <form asp-action="Reject" asp-route-id="@ad.Id" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">
+                            Reject
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

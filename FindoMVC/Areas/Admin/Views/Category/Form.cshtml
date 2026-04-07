@@ -1,0 +1,27 @@
+﻿@model object
+
+@{
+    bool isEdit = Model is CategoryUpdateDTO;
+    string action = isEdit ? "Update" : "Add";
+}
+
+<div class="container">
+    <h4>@(isEdit ? "Edit Category" : "Add Category")</h4>
+
+    <form asp-action="@action" method="post">
+        @if (isEdit)
+        {
+            <input type="hidden" name="Id" value="@((Model as CategoryUpdateDTO).Id)" />
+        }
+
+        <div class="form-group">
+            <label>Name</label>
+            <input name="Name"
+                   value="@(isEdit ? (Model as CategoryUpdateDTO).Name : "")"
+                   class="form-control" />
+        </div>
+
+        <button class="btn btn-success mt-3">Save</button>
+        <a asp-action="Index" class="btn btn-secondary mt-3">Back</a>
+    </form>
+</div>

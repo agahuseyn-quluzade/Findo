@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Admin Login";
+    Layout = null; // Admin login üçün layout istəmirsənsə
+}
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap (əgər layihədə varsa, bunu silə bilərsən) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+    <section class="login py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+
+                    <div class="card shadow-sm p-4">
+                        <h3 class="text-center mb-4">Admin Panel Login</h3>
+
+                        <form asp-action="Login" method="post">
+
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input name="email"
+                                       type="email"
+                                       class="form-control"
+                                       placeholder="admin@email.com"
+                                       required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input name="password"
+                                       type="password"
+                                       class="form-control"
+                                       placeholder="********"
+                                       required />
+                            </div>
+
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger">
+                                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                    {
+                                        <div>@error.ErrorMessage</div>
+                                    }
+                                </div>
+                            }
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                Login
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+﻿@{
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Findo Admin Panel</title>
+
+    <!-- Fonts -->
+    <link href="~/admin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+
+    <!-- Styles -->
+    <link href="~/admin/css/sb-admin-2.min.css" rel="stylesheet" />
+</head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <!-- ================= SIDEBAR ================= -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center"
+               asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index">
+                <div class="sidebar-brand-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Findo Admin</div>
+            </a>
+
+            <hr class="sidebar-divider my-0" />
+
+            <!-- Dashboard -->
+            <li class="nav-item @(currentController == "Dashboard" ? "active" : "")">
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="Dashboard"
+                   asp-action="Index">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider" />
+
+            <!-- Categories -->
+            <li class="nav-item @(currentController == "Category" ? "active" : "")">
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="Category"
+                   asp-action="Index">
+                    <i class="fas fa-fw fa-list"></i>
+                    <span>Categories</span>
+                </a>
+            </li>
+
+            <!-- Ads -->
+            <li class="nav-item @(currentController == "Ad" ? "active" : "")">
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="Ad"
+                   asp-action="Index">
+                    <i class="fas fa-fw fa-bullhorn"></i>
+                    <span>Ads</span>
+                </a>
+            </li>
+
+            <!-- Reports -->
+            <li class="nav-item @(currentController == "Report" ? "active" : "")">
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="Report"
+                   asp-action="Index">
+                    <i class="fas fa-fw fa-flag"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+
+            <!-- Users -->
+            <li class="nav-item @(currentController == "User" ? "active" : "")">
+                <a class="nav-link"
+                   asp-area="Admin"
+                   asp-controller="User"
+                   asp-action="Index">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider d-none d-md-block" />
+
+            <!-- Sidebar Toggle -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- ================= END SIDEBAR ================= -->
+        <!-- ================= CONTENT WRAPPER ================= -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- ================= CONTENT ================= -->
+            <div id="content">
+
+                <!-- TOPBAR (ViewComponent) -->
+                @await Component.InvokeAsync("AdminHeader")
+
+                <!-- MAIN PAGE CONTENT -->
+                <div class="container-fluid mt-4">
+                    @RenderBody()
+                </div>
+
+            </div>
+            <!-- ================= END CONTENT ================= -->
+            <!-- ================= FOOTER ================= -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>© @DateTime.Now.Year Findo Admin Panel</span>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+        <!-- ================= END CONTENT WRAPPER ================= -->
+
+    </div>
+
+    <!-- Scroll to Top -->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="~/admin/vendor/jquery/jquery.min.js"></script>
+    <script src="~/admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/admin/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="~/admin/js/sb-admin-2.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

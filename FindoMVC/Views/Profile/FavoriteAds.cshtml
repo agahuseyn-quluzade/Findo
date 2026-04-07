@@ -1,0 +1,49 @@
+﻿@model List<Entities.DataTransferObjects.Ad.AdListDTO>
+
+<section class="dashboard section">
+    <div class="container">
+        <div class="row">
+
+            @await Html.PartialAsync(
+            "_ProfileSidebar",
+                        (Entities.TableModels.Membership.AppUser)ViewBag.ProfileUser
+                        )
+
+            <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-0">
+                <div class="widget dashboard-container">
+
+                    @* <h3 class="widget-header">Pending Ads</h3> *@
+                    <h3 class="widget-header">Favorilər</h3>
+
+                    @if (!Model.Any())
+                    {
+                        <p class="text-muted">Favori elan yoxdur.</p>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            @foreach (var ad in Model)
+                            {
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <img src="@ad.ImageUrl" class="card-img-top" />
+
+                                        <div class="card-body">
+                                            <h5>@ad.Title</h5>
+                                            <p>@ad.Price AZN</p>
+                                            @* <span class="badge bg-warning">
+                                                Pending
+                                            </span> *@
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

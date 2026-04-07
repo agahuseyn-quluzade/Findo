@@ -1,0 +1,98 @@
+﻿@model List<Entities.DataTransferObjects.Category.CategoryListDTO>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between mb-3">
+        <h4>Categories</h4>
+        <a asp-action="Add" class="btn btn-primary">Add Category</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th style="width:200px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>
+                        <a asp-action="Update"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <button class="btn btn-danger btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal-@item.Id">
+                            Delete
+                        </button>
+
+                        <!-- DELETE MODAL -->
+                        <div class="modal fade"
+                             id="deleteModal-@item.Id"
+                             tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">
+                                            Confirm Delete
+                                        </h5>
+                                    </div>
+                                    <div class="modal-body">
+                                        Delete category
+                                        <strong>@item.Name</strong>?
+                                    </div>
+                                    <div class="modal-footer">
+                                        <form asp-action="Delete"
+                                              method="post">
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.Id" />
+                                            <button class="btn btn-danger">
+                                                Yes
+                                            </button>
+                                            <button type="button"
+                                                    class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">
+                                                Cancel
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- END MODAL -->
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<form method="get" class="mb-3">
+    <input type="text"
+           name="search"
+           value="@ViewBag.Search"
+           placeholder="Search category..."
+           class="form-control w-25 d-inline" />
+    <button class="btn btn-primary">Search</button>
+</form>
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                <a class="page-link"
+                   asp-route-page="@i"
+                   asp-route-search="@ViewBag.Search">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav>

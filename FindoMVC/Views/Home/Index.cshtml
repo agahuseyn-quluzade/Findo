@@ -1,0 +1,193 @@
+﻿@model List<Entities.TableModels.Ad>
+
+<!-- ================= HERO ================= -->
+<section class="hero-area bg-1 overly text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="content-block">
+                    <h1 class="mb-3 font-weight-bold">
+                        Almaq & Satmaq Daha Asan
+                    </h1>
+                    <p class="mb-4">
+                        Minlərlə elan arasından axtardığını tap,
+                        <br /> bir neçə kliklə al və ya sat.
+                    </p>
+
+                    <!-- SEARCH -->
+                    @* <form asp-controller="Home" asp-action="Index" method="get">
+                        <div class="input-group input-group-lg mb-4">
+                            <input type="text"
+                                   name="search"
+                                   class="form-control"
+                                   placeholder="Elan axtar..." />
+                            <div class="input-group-append">
+                                <button class="btn btn-main px-4" type="submit">
+                                    Axtar
+                                </button>
+                            </div>
+                        </div>
+                    </form> *@
+                    <form asp-controller="Home" asp-action="Index" method="get">
+                        <input type="hidden" name="categoryId" value="@ViewBag.SelectedCategory" />
+
+                        <div class="input-group input-group-lg mb-4">
+                            <input type="text"
+                                   name="search"
+                                   value="@Context.Request.Query["search"]"
+                                   class="form-control"
+                                   placeholder="Elan axtar..." />
+                            <div class="input-group-append">
+                                <button class="btn btn-main px-4" type="submit">
+                                    Axtar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- POPULAR CATEGORIES -->
+                    <!-- POPULAR CATEGORIES -->
+                    <ul class="list-inline short-popular-category-list mt-3">
+                        @foreach (var cat in ViewBag.Categories)
+                        {
+                            <li class="list-inline-item">
+                                <a asp-controller="Home"
+                                   asp-action="Index"
+                                   asp-route-categoryId="@cat.Id"
+                                   class="hero-category-link">
+                                    <i class="fa fa-tag"></i> @cat.Name
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ADS ================= -->
+<section class="section bg-gray">
+    <div class="container">
+
+        <div class="row mb-4">
+            <div class="col">
+                <h4 class="font-weight-bold">Son elanlar</h4>
+            </div>
+        </div>
+
+        <div class="row">
+            @foreach (var ad in Model)
+            {
+                <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+
+                    <div class="card h-100 border-0 shadow-sm product-card">
+
+                        <!-- IMAGE -->
+                        <a asp-controller="Ad"
+                           asp-action="Detail"
+                           asp-route-id="@ad.Id">
+                            <img class="card-img-top"
+                                 src="~/uploads/ads/@(ad.AdImages.Any()
+                                                                     ? ad.AdImages.First().ImageUrl
+                                                                     : "no-image.jpg")"
+                                 style="height:220px; object-fit:cover;" />
+                        </a>
+
+                        <div class="card-body d-flex flex-column">
+
+                            <!-- TITLE -->
+                            <h6 class="font-weight-bold mb-2">
+                                <a asp-controller="Ad"
+                                   asp-action="Detail"
+                                   asp-route-id="@ad.Id"
+                                   class="text-dark">
+                                    @ad.Title
+                                </a>
+                            </h6>
+
+                            <!-- META -->
+                            <small class="text-muted mb-2">
+                                <i class="fa fa-user"></i> @ad.User.FullName
+                                &nbsp;·&nbsp;
+                                <i class="fa fa-clock"></i>
+                                @ad.CreatedDate.ToString("dd MMM yyyy")
+                            </small>
+
+                            <!-- DESCRIPTION -->
+                            <p class="text-secondary mb-3">
+                                @(ad.Description.Length > 70
+                                                            ? ad.Description.Substring(0, 70) + "..."
+                                                            : ad.Description)
+                            </p>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+
+                                <!-- PRICE -->
+                                <span class="font-weight-bold text-success">
+                                    @ad.Price AZN
+                                </span>
+
+                                <!-- FAVORITE -->
+                                <form asp-controller="Favorite"
+                                      asp-action="Add"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="adId" value="@ad.Id" />
+                                    <button type="submit"
+                                            class="btn btn-light btn-sm"
+                                            title="Seçilmişlərə əlavə et">
+                                        <i class="fa fa-heart text-danger"></i>
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        </div>
+
+    </div>
+</section>
+<script>
+    function loadAds(page = 1) {
+        $.ajax({
+            url: '@Url.Action("Index", "Home")',
+            data: {
+                minPrice: $('#minPrice').val(),
+                maxPrice: $('#maxPrice').val(),
+                page: page
+            },
+            success: function (result) {
+                $('#adsContainer').html(result);
+            }
+        });
+    }
+
+    $('#filterBtn').click(function () {
+        loadAds(1);
+    });
+
+    $(document).on('click', '.page-btn', function (e) {
+        e.preventDefault();
+        let page = $(this).data('page');
+        loadAds(page);
+    });
+</script>
+
+<!-- ================= SMALL STYLE BOOST ================= -->
+<style>
+    .product-card:hover {
+        transform: translateY(-4px);
+        transition: .2s ease-in-out;
+    }
+</style>
